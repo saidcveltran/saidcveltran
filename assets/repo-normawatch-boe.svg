@@ -28,9 +28,9 @@ text.display { font-family: "JetBrains Embedded", ui-monospace, "Cascadia Mono",
 <rect class="accent" x="0" y="0" width="252" height="3"/>
 <svg x="0" y="0" width="252" height="3" viewBox="0 0 252 3"><rect class="glint" style="animation-delay:-4.3s" x="0" y="0" width="70" height="3"/></svg>
 <text class="ink display" x="18" y="38" font-size="18">normawatch-boe</text>
-<text class="muted" x="234" y="20" font-size="10" letter-spacing="1.4" text-anchor="end">STEADY</text>
+<text class="accent" x="234" y="20" font-size="10" letter-spacing="1.4" text-anchor="end">ACTIVE</text>
 <text class="accent display rise" x="18" y="80" font-size="30">v1.9.0</text><text class="muted rise" x="18" y="99" font-size="11.5">released 25 Oct</text>
 <text class="muted" x="18" y="122" font-size="12">Tool (Apify Actor) that lists</text><text class="muted" x="18" y="138" font-size="12">new BOE provisions every day…</text>
 <rect class="accent" x="18" y="154" width="8" height="8"/><text class="ink" x="32" y="162" font-size="11.5">TypeScript</text>
-<text class="muted" x="234" y="162" font-size="11.5" text-anchor="end">pushed 26 Oct</text>
+<text class="muted" x="234" y="162" font-size="11.5" text-anchor="end">pushed 10 Dec</text>
 </svg>
