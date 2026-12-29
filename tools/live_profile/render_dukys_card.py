@@ -1,6 +1,6 @@
-"""Duckys feature card: the name large, the public figures, a call to action, and the mascot over a pastel panel.
+"""Dukys feature card: the name large, the public figures, a call to action, and the mascot over a pastel panel.
 
-The figures (servers and tracks played) are real. The faint bars dancing behind the text are decoration with
+The figures (servers and songs played) are real. The faint bars dancing behind the text are decoration with
 a fixed, hash-derived rhythm, so the card changes only when a figure changes. The mascot is a small transparent
 WebP embedded in the SVG; see feature_card for how it fades in from the middle. Borderless, square corners.
 """
@@ -11,7 +11,7 @@ import hashlib
 import math
 from pathlib import Path
 
-from .duckys_figures import Figures
+from .dukys_figures import Figures
 from .feature_card import HEIGHT, MARK_BOX, MARK_X, MARK_Y, call_to_action, faded_mark, panel
 from .svg_common import DISPLAY_ADVANCE, document, stamp
 
@@ -19,7 +19,7 @@ BARS, BAR_WIDTH, BAR_GAP = 41, 12, 8
 BASELINE, MAX_HEIGHT = 204, 150
 NAME_SIZE, FIGURE_SIZE = 66, 32
 FIGURE_ADVANCE = FIGURE_SIZE * DISPLAY_ADVANCE
-PANEL_COLOR = "#f7dcae"  # pastel amber: the Duckys site's accent (#ffb454 in its dark theme, #d87c03 in the light one), lightened
+PANEL_COLOR = "#f6cdc8"  # pastel red: the accent of Dukys (#e8322e, its cap), lightened
 CSS = """
 .bar { transform-box: fill-box; transform-origin: bottom; animation: dance ease-in-out infinite alternate; }
 @keyframes dance { from { transform: scaleY(.16); } to { transform: scaleY(1); } }
@@ -54,22 +54,22 @@ def _mascot(mark: Path) -> str:
     return faded_mark(f'<image href="data:image/webp;base64,{data}" x="{MARK_X}" y="{MARK_Y}" width="{MARK_BOX}" height="{MARK_BOX}"/>')
 
 
-def render_duckys_card(figures: Figures, now, mark: Path) -> str:
-    servers, tracks = f"{figures.servers:,}+", f"{figures.tracks:,}+"
+def render_dukys_card(figures: Figures, now, mark: Path) -> str:
+    servers, songs = f"{figures.servers:,}+", f"{figures.songs:,}+"
     servers_label_x = len(servers) * FIGURE_ADVANCE + 10
-    tracks_x = servers_label_x + 62
-    tracks_label_x = tracks_x + len(tracks) * FIGURE_ADVANCE + 10
+    songs_x = servers_label_x + 62
+    songs_label_x = songs_x + len(songs) * FIGURE_ADVANCE + 10
     body = [
         *_bars(),  # drawn first: the panel, the mascot and the text sit on top of the bars
         panel(PANEL_COLOR),
         _mascot(mark),
-        f'<text class="ink display" x="0" y="72" font-size="{NAME_SIZE}">DUCKYS</text>',
+        f'<text class="ink display" x="0" y="72" font-size="{NAME_SIZE}">DUKYS</text>',
         '<text class="muted" x="2" y="98" font-size="12" letter-spacing="2.4">MUSIC BOT FOR DISCORD</text>',
         f'<text class="ink display" x="0" y="146" font-size="{FIGURE_SIZE}">{servers}</text>',
         f'<text class="muted" x="{servers_label_x:.0f}" y="146" font-size="14">servers</text>',
-        f'<text class="ink display" x="{tracks_x:.0f}" y="146" font-size="{FIGURE_SIZE}">{tracks}</text>',
-        f'<text class="muted" x="{tracks_label_x:.0f}" y="146" font-size="14">tracks played</text>',
-        call_to_action("Duckys"),
-        f'<text class="muted" x="0" y="{HEIGHT - 2}" font-size="9.5">Figures from the Duckys home page; the bars are only decoration · {stamp(now)}</text>',
+        f'<text class="ink display" x="{songs_x:.0f}" y="146" font-size="{FIGURE_SIZE}">{songs}</text>',
+        f'<text class="muted" x="{songs_label_x:.0f}" y="146" font-size="14">songs played</text>',
+        call_to_action("Dukys"),
+        f'<text class="muted" x="0" y="{HEIGHT - 2}" font-size="9.5">Figures from dukys.app; the bars are only decoration · {stamp(now)}</text>',
     ]
-    return document(HEIGHT, f"Duckys, a music bot for Discord: in {figures.servers:,}+ servers, {figures.tracks:,}+ tracks played", "\n".join(body), CSS, framed=False)
+    return document(HEIGHT, f"Dukys, a music bot for Discord: in {figures.servers:,}+ servers, {figures.songs:,}+ songs played", "\n".join(body), CSS, framed=False)

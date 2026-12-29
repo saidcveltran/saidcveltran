@@ -4,7 +4,7 @@ I am an independent software developer. I build bots, automation and web tools, 
 
 <h3><img src="assets/title-projects.svg" alt="Projects" width="820"></h3>
 
-<a href="https://duckys.aiskaron.com/"><img src="assets/duckys-card.svg" alt="Duckys, a music bot for Discord. Click to see the Duckys project." width="820"></a>
+<a href="https://dukys.app"><img src="assets/dukys-card.svg" alt="Dukys, a music bot for Discord. Click to see the Dukys project." width="820"></a>
 
 <a href="https://resma.aiskaron.com"><img src="assets/resma-card.svg" alt="Resma, free PDF tools in your browser: merge PDF and JPG to PDF. Click to see the Resma project." width="820"></a>
 
@@ -69,7 +69,7 @@ Public repositories:
 
 Soy desarrollador de software independiente. Hago bots, automatización y herramientas web, del diseño a la publicación. Mis proyectos comparten el nombre AIskaron: [aiskaron.com](https://aiskaron.com).
 
-**Proyectos.** [Duckys](https://duckys.aiskaron.com/) es un bot de música para Discord; al pulsar su tarjeta se abre el proyecto. Sus cifras (servidores y pistas reproducidas) salen de su página pública y las barras son solo decoración. [Resma](https://resma.aiskaron.com) son herramientas de PDF en el navegador (unir PDF y pasar JPG a PDF), gratis y sin subir nada; su tarjeta no lleva cifras porque no tiene contador público. Debajo, una tarjeta por cada repositorio público (Resma incluido: tiene su repositorio abierto), con su última versión, la descripción del propio repositorio, el lenguaje y la fecha del último push. Todo se redibuja solo, a partir de datos públicos; nada se escribe a mano.
+**Proyectos.** [Dukys](https://dukys.app), antes Duckys, es un bot de música para Discord; al pulsar su tarjeta se abre el proyecto. Sus cifras (servidores y canciones reproducidas) salen de su página pública y las barras son solo decoración. [Resma](https://resma.aiskaron.com) son herramientas de PDF en el navegador (unir PDF y pasar JPG a PDF), gratis y sin subir nada; su tarjeta no lleva cifras porque no tiene contador público. Debajo, una tarjeta por cada repositorio público (Resma incluido: tiene su repositorio abierto), con su última versión, la descripción del propio repositorio, el lenguaje y la fecha del último push. Todo se redibuja solo, a partir de datos públicos; nada se escribe a mano.
 
 **Lenguajes.** Cada icono es un lenguaje usado en alguno de mis proyectos, públicos o privados; la lista se calcula en mi equipo y solo contiene los nombres de los lenguajes.
 

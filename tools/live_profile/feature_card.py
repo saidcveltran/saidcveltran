@@ -1,4 +1,4 @@
-"""Building blocks shared by the project feature cards (Duckys, Resma).
+"""Building blocks shared by the project feature cards (Dukys, Resma).
 
 A feature card is a borderless 820 x 208 banner: the project name and text on the left, and on the right a mark
 that fades in from the middle of the card over a pastel panel that also appears from the middle. The left half is

@@ -1,7 +1,7 @@
-"""Shrink the Duckys mascot master to the size the profile card needs, as a transparent WebP.
+"""Shrink the Dukys mascot master to the size the profile card needs, as a transparent WebP.
 
-Usage: python prepare_duckys_mark.py <duck-master.png> <output.webp>
-The master is DUCKYS/assets/brand/duck-master.png (transparent, 1178 px). Pass the result through img-scrub.
+Usage: python prepare_dukys_mark.py <duck-master.png> <output.webp>
+The master is assets/mascot/png/dancing.png of Dukys (transparent, 1024 px). Pass the result through img-scrub.
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Offline tests for the borderless cards: titles, repository cards, the Duckys card, the rain and the banner."""
+"""Offline tests for the borderless cards: titles, repository cards, the Dukys card, the rain and the banner."""
 from __future__ import annotations
 
 import re
@@ -7,12 +7,12 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from live_profile.duckys_figures import Figures
+from live_profile.dukys_figures import Figures
 from live_profile.render_banner import GRID as BANNER_GRID
 from live_profile.render_banner import render_banner
 from live_profile.feature_card import FADE_FROM, FADE_TO, MARK_BOX, MARK_X, MARK_Y, PANEL_FROM, PANEL_FULL, PANEL_OPACITY, WIDTH as FEATURE_WIDTH
 from live_profile.feature_card import HEIGHT as FEATURE_HEIGHT
-from live_profile.render_duckys_card import BARS, render_duckys_card
+from live_profile.render_dukys_card import BARS, render_dukys_card
 from live_profile.render_languages import render_language_icon
 from live_profile.render_resma_card import PANEL_COLOR, SHEET_BACK, SHEET_FOLD, SHEET_FRONT, render_resma_card
 from live_profile.render_rain import FALLBACK, RainGrid, column_text, rain_fragment, source_text
@@ -40,7 +40,7 @@ class WithAssets(unittest.TestCase):
         self.foreground.write_bytes(MARK_BYTES * 3)
         self.cards = {
             "title": render_title("Projects"),
-            "duckys-card": render_duckys_card(FIGURES, NOW, self.mark),
+            "dukys-card": render_dukys_card(FIGURES, NOW, self.mark),
             "repo-card": render_repo_card(FIXTURE[1], NOW),
             "language-icon": render_language_icon("Rust"),
             "social-button": render_button(Link("X", "@aiskaron", "https://x.com/aiskaron", "x")),
@@ -169,54 +169,54 @@ class RepoCard(unittest.TestCase):
         self.assertNotIn("<b>", render_repo_cards_html([make_repo("a<b>", created_days=9, pushed_days=1)], "someone", "assets"))
 
 
-class DuckysCard(WithAssets):
+class DukysCard(WithAssets):
     def test_name_figures_and_call_to_action_are_drawn(self):
-        svg = self.cards["duckys-card"]
-        for text in (">DUCKYS<", ">1,340+<", ">395,000+<", ">servers<", ">tracks played<", "Click to see the Duckys project"):
+        svg = self.cards["dukys-card"]
+        for text in (">DUKYS<", ">1,340+<", ">395,000+<", ">servers<", ">songs played<", "Click to see the Dukys project"):
             self.assertIn(text, svg)
 
     def test_the_name_is_the_largest_text(self):
-        sizes = [float(size) for size in re.findall(r'font-size="([\d.]+)"', self.cards["duckys-card"])]
-        name_size = float(re.search(r'font-size="([\d.]+)">DUCKYS<', self.cards["duckys-card"]).group(1))
+        sizes = [float(size) for size in re.findall(r'font-size="([\d.]+)"', self.cards["dukys-card"])]
+        name_size = float(re.search(r'font-size="([\d.]+)">DUKYS<', self.cards["dukys-card"]).group(1))
         self.assertEqual(name_size, max(sizes))
 
     def test_the_mascot_is_embedded(self):
-        self.assertIn("data:image/webp;base64,", self.cards["duckys-card"])
+        self.assertIn("data:image/webp;base64,", self.cards["dukys-card"])
 
     def test_layers_bars_then_panel_then_mascot_then_text(self):
-        svg = self.cards["duckys-card"]
+        svg = self.cards["dukys-card"]
         self.assertLess(svg.rindex('class="bar '), svg.index("fill=\"url(#panel-gradient)\""))
         self.assertLess(svg.index("fill=\"url(#panel-gradient)\""), svg.index("<image"))
-        self.assertLess(svg.index("<image"), svg.index(">DUCKYS<"))
+        self.assertLess(svg.index("<image"), svg.index(">DUKYS<"))
 
     def test_bar_count_and_faintness(self):
-        svg = self.cards["duckys-card"]
+        svg = self.cards["dukys-card"]
         self.assertEqual(svg.count('class="bar '), BARS)
         self.assertRegex(svg, r"\.bar-a \{[^}]*opacity: \.[1-3]\d?;")
 
     def test_footnote_says_the_bars_are_decoration(self):
-        self.assertIn("the bars are only decoration", self.cards["duckys-card"])
+        self.assertIn("the bars are only decoration", self.cards["dukys-card"])
 
     def test_labels_stay_clear_of_larger_numbers(self):
-        big = render_duckys_card(Figures(1340000, 39500000), NOW, self.mark)
+        big = render_dukys_card(Figures(1340000, 39500000), NOW, self.mark)
         positions = lambda text: [float(v) for v in re.findall(r'<text class="muted" x="(\d+)" y="146"', text)]
-        self.assertGreater(positions(big)[1], positions(self.cards["duckys-card"])[1])
+        self.assertGreater(positions(big)[1], positions(self.cards["dukys-card"])[1])
 
     def test_card_height_and_determinism(self):
-        self.assertIn(f'height="{FEATURE_HEIGHT}"', self.cards["duckys-card"])
-        self.assertEqual(self.cards["duckys-card"], render_duckys_card(FIGURES, NOW, self.mark))
+        self.assertIn(f'height="{FEATURE_HEIGHT}"', self.cards["dukys-card"])
+        self.assertEqual(self.cards["dukys-card"], render_dukys_card(FIGURES, NOW, self.mark))
 
     def test_missing_mascot_fails_loudly(self):
         with self.assertRaises(FileNotFoundError):
-            render_duckys_card(FIGURES, NOW, self.mark.with_name("absent.webp"))
+            render_dukys_card(FIGURES, NOW, self.mark.with_name("absent.webp"))
 
 
 class FeatureCards(WithAssets):
-    """What the Duckys and Resma cards share: a mark that fades in over a pastel panel that appears from the middle."""
+    """What the Dukys and Resma cards share: a mark that fades in over a pastel panel that appears from the middle."""
 
     def setUp(self):
         super().setUp()
-        self.featured = {"duckys": self.cards["duckys-card"], "resma": render_resma_card()}
+        self.featured = {"dukys": self.cards["dukys-card"], "resma": render_resma_card()}
 
     def test_the_mark_appears_from_the_middle_and_sinks_at_the_bottom(self):
         for name, svg in self.featured.items():
@@ -246,13 +246,13 @@ class FeatureCards(WithAssets):
                 self.assertRegex(svg, rf'<rect x="{PANEL_FROM}" width="{FEATURE_WIDTH - PANEL_FROM}" height="{FEATURE_HEIGHT}" fill="url\(#panel-gradient\)"/>')
 
     def test_each_card_takes_the_colour_of_its_own_site(self):
-        """Duckys: warm amber from its accent; Resma: the teal of its icon. Different, never the same pastel."""
+        """Dukys: the red of its cap; Resma: the teal of its icon. Different, never the same pastel."""
         colour = lambda svg: re.search(r'id="panel-gradient".*?stop-color="(#[0-9a-f]{6})"', svg).group(1)
-        self.assertEqual(colour(self.featured["duckys"]), "#f7dcae")
+        self.assertEqual(colour(self.featured["dukys"]), "#f6cdc8")
         self.assertEqual(colour(self.featured["resma"]), "#c9e9e4")
 
     def test_call_to_action_names_the_project(self):
-        self.assertIn("Click to see the Duckys project", self.featured["duckys"])
+        self.assertIn("Click to see the Dukys project", self.featured["dukys"])
         self.assertIn("Click to see the Resma project", self.featured["resma"])
 
 
